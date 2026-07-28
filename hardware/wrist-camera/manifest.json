@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "wrist-camera",
+  "name": "Sentinel wrist camera mounts",
+  "status": "draft",
+  "revision": "unreleased",
+  "license": "CERN-OHL-P-2.0",
+  "summary": "Arm-mounted camera hardware for Sentinel teleoperation and data collection.",
+  "documentation": "https://docs.avearobotics.com/",
+  "variants": [
+    {
+      "id": "yam",
+      "name": "YAM wrist camera",
+      "status": "missing",
+      "compatibility": {
+        "arm": "YAM"
+      },
+      "source_files": [],
+      "interchange_files": [],
+      "manufacturing_files": []
+    },
+    {
+      "id": "piper",
+      "name": "Piper wrist camera",
+      "status": "missing",
+      "compatibility": {
+        "arm": "Piper"
+      },
+      "source_files": [],
+      "interchange_files": [],
+      "manufacturing_files": []
+    }
+  ]
+}

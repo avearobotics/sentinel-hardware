@@ -1,0 +1,50 @@
+name: Manufacturing feedback
+description: Report a fit, print, assembly, or compatibility problem.
+title: "[hardware]: "
+labels:
+  - hardware
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Stop using the assembly if the problem could damage equipment or injure someone.
+  - type: input
+    id: assembly
+    attributes:
+      label: Assembly
+      placeholder: immersive-neck
+    validations:
+      required: true
+  - type: input
+    id: variant
+    attributes:
+      label: Variant and release
+      placeholder: feetech-zed-mini, immersive-neck-v1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include the affected filename or part and the observed result.
+    validations:
+      required: true
+  - type: textarea
+    id: process
+    attributes:
+      label: Fabrication and assembly details
+      description: Include material, process or printer, settings, and relevant dimensions.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Add photographs, measurements, or a link to a minimal reproduction.
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety check
+      options:
+        - label: I powered down the assembly if continued use could cause damage or injury.
+          required: true

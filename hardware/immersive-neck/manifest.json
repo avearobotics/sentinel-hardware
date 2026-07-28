@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "immersive-neck",
+  "name": "Sentinel immersive neck",
+  "status": "draft",
+  "revision": "unreleased",
+  "license": "CERN-OHL-P-2.0",
+  "summary": "Two-axis, head-tracked camera mount for Sentinel teleoperation.",
+  "documentation": "https://docs.avearobotics.com/hardware/immersive-neck",
+  "variants": [
+    {
+      "id": "dynamixel-zed-x-mini",
+      "status": "missing",
+      "compatibility": {
+        "motor": "ROBOTIS XC330-T288-T",
+        "camera": "Stereolabs ZED X Mini"
+      },
+      "source_files": [],
+      "interchange_files": [],
+      "manufacturing_files": []
+    },
+    {
+      "id": "dynamixel-d435i",
+      "status": "missing",
+      "compatibility": {
+        "motor": "ROBOTIS XC330-T288-T",
+        "camera": "Intel RealSense D435i"
+      },
+      "source_files": [],
+      "interchange_files": [],
+      "manufacturing_files": []
+    },
+    {
+      "id": "dynamixel-zed-mini",
+      "status": "missing",
+      "compatibility": {
+        "motor": "ROBOTIS XC330-T288-T",
+        "camera": "Stereolabs ZED Mini"
+      },
+      "source_files": [],
+      "interchange_files": [],
+      "manufacturing_files": []
+    },
+    {
+      "id": "feetech-zed-x-mini",
+      "status": "missing",
+      "compatibility": {
+        "motor": "Feetech STS3215-C018",
+        "camera": "Stereolabs ZED X Mini"
+      },
+      "source_files": [],
+      "interchange_files": [],
+      "manufacturing_files": []
+    },
+    {
+      "id": "feetech-d435i",
+      "status": "missing",
+      "compatibility": {
+        "motor": "Feetech STS3215-C018",
+        "camera": "Intel RealSense D435i"
+      },
+      "source_files": [],
+      "interchange_files": [],
+      "manufacturing_files": []
+    },
+    {
+      "id": "feetech-zed-mini",
+      "status": "draft",
+      "compatibility": {
+        "motor": "Feetech STS3215-C018",
+        "camera": "Stereolabs ZED Mini"
+      },
+      "source_files": [],
+      "interchange_files": [
+        "motors/feetech-sts3215-c018/common/step/gimbal-base.step",
+        "motors/feetech-sts3215-c018/common/step/gimbal-yaw.step",
+        "motors/feetech-sts3215-c018/cameras/zed-mini/step/zed-mini-xlerobot-mount.step"
+      ],
+      "manufacturing_files": []
+    }
+  ]
+}
