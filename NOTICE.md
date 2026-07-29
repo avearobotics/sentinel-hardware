@@ -11,4 +11,5 @@ Source: https://github.com/avearobotics/sentinel-hardware
 
 Files and products are provided without warranty. Names and trademarks are not
 licensed for endorsement. Third-party material is listed in
-[`third-party/`](third-party/README.md).
+[`third-party/`](third-party/README.md) and is not covered by the repository
+license unless its own notice says otherwise.

@@ -3,6 +3,7 @@
 *.step binary
 *.stl binary
 *.stp binary
+*.x_t binary
 
 *.bat text eol=crlf
 *.cmd text eol=crlf

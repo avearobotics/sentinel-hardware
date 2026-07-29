@@ -11,6 +11,7 @@ Public STEP models and STL meshes for Sentinel-compatible hardware.
 | --- | --- | --- |
 | [Immersive neck](hardware/immersive-neck/README.md) | Motor and camera | Draft STEP/STL files |
 | [Wrist camera](hardware/wrist-camera/README.md) | Arm, gripper, and camera | Draft STEP/STL files |
+| [YAM arm](hardware/yam-arm/README.md) | Assembly, gripper, and accessories | Draft STEP/STL files |
 
 Choose the exact variant and check its status before fabrication. Use tagged
 [releases](https://github.com/avearobotics/sentinel-hardware/releases) for
@@ -23,9 +24,10 @@ Each variant uses:
 - `step/` for solid CAD that can be edited or exchanged; and
 - `stl/` for print meshes.
 
-Do not add F3D, F3Z, 3MF, or other CAD formats. Update the assembly
-`manifest.json` whenever files change. See the
-[file-format policy](docs/file-format-policy.md).
+Do not add other CAD formats under `hardware/`. Original source and vendor
+geometry may live under [`reference/`](reference/README.md) when clearly
+separated from fabrication files. Update the assembly `manifest.json` whenever
+files change. See the [file-format policy](docs/file-format-policy.md).
 
 ## Contributing
 

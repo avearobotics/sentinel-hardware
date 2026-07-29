@@ -1,13 +1,15 @@
 # File-format policy
 
-Organize files by assembly and variant. This repository accepts only:
+Organize files by assembly and variant. The `hardware/` catalog accepts only:
 
 | Directory | Format | Use |
 | --- | --- | --- |
 | `step/` | `.step` or `.stp` | Editable solid CAD and exchange |
 | `stl/` | `.stl` | Tested print mesh |
 
-Do not add native CAD, 3MF, drawings, or other manufacturing formats.
+Original source or vendor geometry may be stored under `reference/`. Reference
+files are not fabrication releases and must document provenance, licensing, and
+any unsupported format.
 
 ## Naming and documentation
 
