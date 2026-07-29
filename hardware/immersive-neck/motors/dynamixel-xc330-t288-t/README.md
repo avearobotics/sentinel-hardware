@@ -1,14 +1,12 @@
 # DYNAMIXEL XC330-T288-T immersive neck
 
-This motor family uses two ROBOTIS DYNAMIXEL `XC330-T288-T` servos: one for
-yaw and one for pitch.
+Uses two `XC330-T288-T` servos for yaw and pitch.
 
-Choose the camera-specific directory:
+| Camera | Files |
+| --- | --- |
+| [ZED X Mini](cameras/zed-x-mini/README.md) | Draft STEP + STL |
+| [RealSense D435i](cameras/realsense-d435i/README.md) | Draft STEP + STL |
+| [ZED Mini](cameras/zed-mini/README.md) | Draft STEP + STL |
 
-- [ZED X Mini](cameras/zed-x-mini/README.md)
-- [Intel RealSense D435i](cameras/realsense-d435i/README.md)
-- [ZED Mini](cameras/zed-mini/README.md)
-
-Place parts shared by all three camera variants in `common/`. Keep editable
-Fusion 360 files in `source/`, STEP exports in `step/`, tested print files in
-`print/`, and drawings or BOMs in their matching directories.
+Shared parts belong in `common/`; camera mounts belong in `cameras/<camera>/`.
+Use `step/` for STEP and `stl/` for STL.

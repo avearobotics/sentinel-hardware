@@ -1,13 +1,9 @@
-# Piper wrist camera
+# PiperX wrist camera
 
-Camera-mount hardware for Piper arms.
+| Camera | Files |
+| --- | --- |
+| [RealSense D405](cameras/realsense-d405/README.md) | Draft STEP + STL |
+| [RealSense D435i](cameras/realsense-d435i/README.md) | Draft STEP + STL |
 
-Status: awaiting the native Fusion 360 design and public exports.
-
-When adding the design, document:
-
-- supported camera model;
-- fasteners and inserts;
-- mounting orientation;
-- cable routing and strain relief; and
-- tested joint poses and collision clearances.
+Files are under `cameras/<camera>/{step,stl}/`. Both variants require fit,
+cable-routing, and collision verification before release.

@@ -5,16 +5,22 @@ from __future__ import annotations
 
 import json
 import re
+import struct
 import sys
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
 HARDWARE_ROOT = ROOT / "hardware"
+SCHEMA_VERSION = 2
 MAX_GIT_FILE_BYTES = 100 * 1024 * 1024
 WARN_GIT_FILE_BYTES = 50 * 1024 * 1024
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+CAD_FILENAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:step|stl|stp)$")
 EMAIL_RE = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I)
+STEP_FILE_NAME_RE = re.compile(
+    r"/\*\s*name\s*\*/\s*'([^']*)'", re.I
+)
 STEP_AUTHOR_RE = re.compile(
     r"/\*\s*author\s*\*/\s*\(\s*'([^']*)'\s*\)", re.I
 )
@@ -28,7 +34,16 @@ PRIVATE_PATH_RES = (
 )
 ASSEMBLY_STATUSES = {"draft", "beta", "released", "deprecated"}
 VARIANT_STATUSES = {"missing", "draft", "beta", "released", "deprecated"}
-FILE_LIST_KEYS = ("source_files", "interchange_files", "manufacturing_files")
+FILE_LISTS = {
+    "step_files": ("step", {".step", ".stp"}),
+    "stl_files": ("stl", {".stl"}),
+}
+LEGACY_FILE_LIST_KEYS = {
+    "source_files",
+    "interchange_files",
+    "manufacturing_files",
+}
+ALLOWED_HARDWARE_SUFFIXES = {".json", ".md", ".step", ".stl", ".stp"}
 
 
 class Results:
@@ -56,7 +71,12 @@ def load_manifest(path: Path, results: Results) -> dict:
 
 
 def validate_referenced_file(
-    assembly_dir: Path, manifest_path: Path, value: object, results: Results
+    assembly_dir: Path,
+    manifest_path: Path,
+    value: object,
+    directory: str,
+    suffixes: set[str],
+    results: Results,
 ) -> None:
     if not isinstance(value, str) or not value:
         results.error(
@@ -68,6 +88,13 @@ def validate_referenced_file(
     if relative.is_absolute() or ".." in relative.parts:
         results.error(
             f"{manifest_path.relative_to(ROOT)}: unsafe file reference {value!r}"
+        )
+        return
+
+    if directory not in relative.parts or relative.suffix.lower() not in suffixes:
+        results.error(
+            f"{manifest_path.relative_to(ROOT)}: {value!r} must be a "
+            f"{'/'.join(sorted(suffixes))} file inside {directory}/"
         )
         return
 
@@ -96,6 +123,11 @@ def validate_manifest(path: Path, results: Results) -> None:
     for key in required:
         if key not in data:
             results.error(f"{path.relative_to(ROOT)}: missing {key!r}")
+
+    if data.get("schema_version") != SCHEMA_VERSION:
+        results.error(
+            f"{path.relative_to(ROOT)}: schema_version must be {SCHEMA_VERSION}"
+        )
 
     assembly_id = data.get("id")
     if not isinstance(assembly_id, str) or not SLUG_RE.fullmatch(assembly_id):
@@ -136,6 +168,9 @@ def validate_manifest(path: Path, results: Results) -> None:
         else:
             seen.add(variant_id)
 
+        for key in LEGACY_FILE_LIST_KEYS.intersection(variant):
+            results.error(f"{label} uses removed field {key!r}")
+
         variant_status = variant.get("status")
         if variant_status not in VARIANT_STATUSES:
             results.error(f"{label} has invalid status {variant_status!r}")
@@ -152,19 +187,26 @@ def validate_manifest(path: Path, results: Results) -> None:
         ):
             results.error(f"{label} has an invalid compatibility entry")
 
-        for key in FILE_LIST_KEYS:
+        for key, (directory, suffixes) in FILE_LISTS.items():
             file_list = variant.get(key)
             if not isinstance(file_list, list):
                 results.error(f"{label} needs a {key!r} array")
                 continue
             for value in file_list:
-                validate_referenced_file(path.parent, path, value, results)
+                validate_referenced_file(
+                    path.parent,
+                    path,
+                    value,
+                    directory,
+                    suffixes,
+                    results,
+                )
 
         if variant_status == "released":
-            if not variant.get("source_files"):
-                results.error(f"{label} is released without editable source files")
-            if not variant.get("manufacturing_files"):
-                results.error(f"{label} is released without manufacturing files")
+            if not variant.get("step_files"):
+                results.error(f"{label} is released without STEP files")
+            if not variant.get("stl_files"):
+                results.error(f"{label} is released without STL files")
 
 
 def validate_repository_files(results: Results) -> None:
@@ -179,10 +221,47 @@ def validate_repository_files(results: Results) -> None:
         elif size > WARN_GIT_FILE_BYTES:
             results.warn(f"{relative}: {size} bytes exceeds GitHub's 50 MiB warning")
 
-        if path.suffix.lower() not in {".step", ".stp"}:
+        if HARDWARE_ROOT in path.parents and path.suffix.lower() not in ALLOWED_HARDWARE_SUFFIXES:
+            results.error(f"{relative}: unsupported hardware file format")
+
+        suffix = path.suffix.lower()
+        if suffix not in {".step", ".stl", ".stp"}:
+            continue
+
+        if not CAD_FILENAME_RE.fullmatch(path.name):
+            results.error(f"{relative}: CAD filename must be lowercase kebab-case")
+
+        if suffix == ".stl":
+            data = path.read_bytes()
+            binary_size_matches = False
+            if len(data) >= 84:
+                triangle_count = struct.unpack_from("<I", data, 80)[0]
+                binary_size_matches = 84 + triangle_count * 50 == len(data)
+            if not binary_size_matches:
+                text = data.decode("ascii", errors="ignore").strip().lower()
+                if not (
+                    text.startswith("solid")
+                    and "facet normal" in text
+                    and text.endswith("endsolid")
+                ):
+                    results.error(f"{relative}: invalid or mislabeled STL file")
             continue
 
         text = path.read_text(encoding="latin-1", errors="ignore")
+        if not text.lstrip().startswith("ISO-10303-21;"):
+            results.error(f"{relative}: invalid or mislabeled STEP file")
+        if "DATA;" not in text or "END-ISO-10303-21;" not in text:
+            results.error(f"{relative}: incomplete STEP exchange structure")
+
+        file_name = STEP_FILE_NAME_RE.search(text)
+        if not file_name:
+            results.error(f"{relative}: STEP filename metadata is missing")
+        elif file_name.group(1) != path.name:
+            results.error(
+                f"{relative}: STEP filename metadata must be {path.name!r}, "
+                f"found {file_name.group(1)!r}"
+            )
+
         if EMAIL_RE.search(text):
             results.error(f"{relative}: STEP metadata contains an email address")
         for pattern in PRIVATE_PATH_RES:

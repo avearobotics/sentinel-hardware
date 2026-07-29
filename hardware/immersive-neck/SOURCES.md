@@ -1,11 +1,7 @@
 # Imported source record
 
-The initial STEP exports were imported from the customer-facing immersive-neck
-Google Drive folder on 2026-07-28.
-
-They are organized as draft Feetech `STS3215-C018` / ZED Mini files pending
-native Fusion 360 source, manufacturing exports, and physical release
-verification.
+These draft Feetech `STS3215-C018` / ZED Mini STEP files were imported from the
+customer-facing immersive-neck Drive folder on 2026-07-28.
 
 | Original file | Repository file | Original SHA-256 | Public SHA-256 |
 | --- | --- | --- | --- |
@@ -15,7 +11,17 @@ verification.
 
 ## Public-release modifications
 
-- Replaced the STEP author and organization fields with `Avea Robotics`.
-- Normalized repository filenames and matching STEP `FILE_NAME` values.
-- Added SPDX, source-location, and modification notices.
-- Left every STEP `DATA` section byte-for-byte unchanged.
+Author, organization, filenames, and license notices were normalized for public
+release. STEP `DATA` sections were not changed.
+
+## 2026-07-29 import
+
+Additional custom mounts came from the supplied `Immersive Neck` folder:
+
+- DYNAMIXEL shared base and yaw mounts;
+- DYNAMIXEL camera mounts for ZED X Mini, ZED Mini, and RealSense D435i; and
+- Feetech camera mount for ZED X Mini.
+
+Identical shared files were stored once. Camera and servo reference models were
+excluded because they are not custom fabrication parts. STEP headers were
+normalized without changing `DATA` sections.

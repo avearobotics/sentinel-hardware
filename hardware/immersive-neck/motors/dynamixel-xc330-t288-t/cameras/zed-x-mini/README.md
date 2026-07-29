@@ -1,6 +1,8 @@
 # ZED X Mini mount
 
-Camera-specific parts for an immersive neck using two DYNAMIXEL
-`XC330-T288-T` servos and a Stereolabs ZED X Mini.
+DYNAMIXEL `XC330-T288-T` mount for Stereolabs ZED X Mini:
 
-Status: awaiting the native Fusion 360 design and public exports.
+- `step/zed-x-mini-camera-mount.step`
+- `stl/zed-x-mini-camera-mount.stl`
+
+Combine with the [shared DYNAMIXEL parts](../../common/README.md). Status: draft.

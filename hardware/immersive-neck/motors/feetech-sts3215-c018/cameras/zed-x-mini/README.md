@@ -1,6 +1,9 @@
 # ZED X Mini mount
 
-Camera-specific parts for an immersive neck using two Feetech
-`STS3215-C018` servos and a Stereolabs ZED X Mini.
+Feetech `STS3215-C018` mount for Stereolabs ZED X Mini:
 
-Status: awaiting the native Fusion 360 design and public exports.
+- `step/zed-x-mini-camera-mount.step`
+- `stl/zed-x-mini-camera-mount.stl`
+
+Combine with the [shared Feetech STEP parts](../../common/README.md). Status:
+draft; shared-part STLs and physical verification are pending.

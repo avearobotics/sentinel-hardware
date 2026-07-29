@@ -1,13 +1,13 @@
 # YAM wrist camera
 
-Camera-mount hardware for YAM arms.
+| Gripper | Camera | Files |
+| --- | --- | --- |
+| [Crank-shaft](grippers/crank-shaft/cameras/realsense-d405/README.md) | RealSense D405 | Draft STL only |
+| [Linear-gear](grippers/linear-gear/cameras/realsense-d405/README.md) | RealSense D405 | Draft STEP only |
 
-Status: awaiting the native Fusion 360 design and public exports.
+The supplied YAM files had reversed extensions; they were identified by content
+and renamed correctly. Neither variant is release-ready until its matching STEP
+or STL file is added and physical fit is verified.
 
-When adding the design, document:
-
-- supported camera model;
-- fasteners and inserts;
-- mounting orientation;
-- cable routing and strain relief; and
-- tested joint poses and collision clearances.
+Full-arm CAD, trigger connectors, cable retainers, archives, and unsupported
+formats from the additional YAM folder are intentionally excluded.
