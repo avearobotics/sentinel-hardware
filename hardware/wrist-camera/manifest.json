@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "id": "wrist-camera",
   "name": "Sentinel wrist camera mounts",
   "status": "draft",
@@ -9,26 +9,62 @@
   "documentation": "https://docs.avearobotics.com/",
   "variants": [
     {
-      "id": "yam",
-      "name": "YAM wrist camera",
-      "status": "missing",
+      "id": "piper-d405",
+      "name": "PiperX RealSense D405 wrist camera",
+      "status": "draft",
       "compatibility": {
-        "arm": "YAM"
+        "arm": "PiperX",
+        "camera": "Intel RealSense D405"
       },
-      "source_files": [],
-      "interchange_files": [],
-      "manufacturing_files": []
+      "step_files": [
+        "arms/piper/cameras/realsense-d405/step/piper-wrist-camera-mount.step"
+      ],
+      "stl_files": [
+        "arms/piper/cameras/realsense-d405/stl/piper-wrist-camera-mount.stl"
+      ]
     },
     {
-      "id": "piper",
-      "name": "Piper wrist camera",
-      "status": "missing",
+      "id": "piper-d435i",
+      "name": "PiperX RealSense D435i wrist camera",
+      "status": "draft",
       "compatibility": {
-        "arm": "Piper"
+        "arm": "PiperX",
+        "camera": "Intel RealSense D435i"
       },
-      "source_files": [],
-      "interchange_files": [],
-      "manufacturing_files": []
+      "step_files": [
+        "arms/piper/cameras/realsense-d435i/step/piper-wrist-camera-mount.step"
+      ],
+      "stl_files": [
+        "arms/piper/cameras/realsense-d435i/stl/piper-wrist-camera-mount.stl"
+      ]
+    },
+    {
+      "id": "yam-crank-shaft-d405",
+      "name": "YAM crank-shaft gripper RealSense D405 wrist camera",
+      "status": "draft",
+      "compatibility": {
+        "arm": "YAM",
+        "gripper": "Crank-shaft gripper",
+        "camera": "Intel RealSense D405"
+      },
+      "step_files": [],
+      "stl_files": [
+        "arms/yam/grippers/crank-shaft/cameras/realsense-d405/stl/yam-wrist-camera-mount.stl"
+      ]
+    },
+    {
+      "id": "yam-linear-gear-d405",
+      "name": "YAM linear-gear gripper RealSense D405 wrist camera",
+      "status": "draft",
+      "compatibility": {
+        "arm": "YAM",
+        "gripper": "Linear-gear gripper",
+        "camera": "Intel RealSense D405"
+      },
+      "step_files": [
+        "arms/yam/grippers/linear-gear/cameras/realsense-d405/step/yam-wrist-camera-mount.step"
+      ],
+      "stl_files": []
     }
   ]
 }

@@ -1,4 +1,10 @@
 # Shared DYNAMIXEL parts
 
-Parts used by every `XC330-T288-T` camera variant belong here. This directory is
-awaiting the native Fusion 360 designs and public exports.
+Parts shared by all `XC330-T288-T` camera variants:
+
+- `step/base-servo-mount.step`
+- `stl/base-servo-mount.stl`
+- `step/yaw-servo-mount.step`
+- `stl/yaw-servo-mount.stl`
+
+Status: draft pending physical verification.

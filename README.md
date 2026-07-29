@@ -1,94 +1,48 @@
 # Sentinel Hardware
 
 [![License: CERN-OHL-P-2.0](https://img.shields.io/badge/license-CERN--OHL--P--2.0-2f80c9.svg)](LICENSE)
-[![Validate hardware repository](https://github.com/avearobotics/sentinel-hardware/actions/workflows/validate.yml/badge.svg)](https://github.com/avearobotics/sentinel-hardware/actions/workflows/validate.yml)
+[![Validation](https://github.com/avearobotics/sentinel-hardware/actions/workflows/validate.yml/badge.svg)](https://github.com/avearobotics/sentinel-hardware/actions/workflows/validate.yml)
 
-Open hardware designs, neutral CAD exports, and manufacturing files for
-Sentinel-compatible robot accessories.
+Public STEP models and STL meshes for Sentinel-compatible hardware.
 
-This repository is organized around the physical assembly a customer wants to
-build. Each assembly then narrows by the compatibility choice that matters:
-motor and camera for the immersive neck, or robot arm for a wrist camera.
+## Catalog
 
-## Hardware catalog
+| Assembly | Variants | Status |
+| --- | --- | --- |
+| [Immersive neck](hardware/immersive-neck/README.md) | Motor and camera | Draft STEP/STL files |
+| [Wrist camera](hardware/wrist-camera/README.md) | Arm, gripper, and camera | Draft STEP/STL files |
 
-| Assembly | Choose by | Purpose | Status |
-| --- | --- | --- | --- |
-| [Immersive neck camera](hardware/immersive-neck/README.md) | Motor → camera | Two-axis, head-tracked camera mount for immersive teleoperation | Draft files available |
-| [Wrist camera](hardware/wrist-camera/README.md) | Robot arm | Camera mounts for arm-mounted task views | Awaiting CAD |
+Choose the exact variant and check its status before fabrication. Use tagged
+[releases](https://github.com/avearobotics/sentinel-hardware/releases) for
+released designs; files on `main` may be drafts.
 
-Hardware used for data collection or model training belongs here when it is a
-physical assembly. Datasets, recordings, model weights, and customer data do
-not belong in this repository.
+## File layout
 
-## How to use this repository
+Each variant uses:
 
-1. Open the assembly from the catalog.
-2. Select your exact motor, camera, or robot-arm combination.
-3. Check the assembly compatibility table and release status.
-4. For released designs, download the matching tagged
-   [GitHub Release](https://github.com/avearobotics/sentinel-hardware/releases).
-   Draft files can be reviewed directly on `main`.
-5. Use native Fusion 360 files when modifying a design, STEP files when moving
-   between CAD tools, and STL/3MF files only when they match the documented
-   manufacturing process.
-6. Read the assembly notes and verify fit, clearances, cable routing, and motion
-   limits before installing a camera.
+- `step/` for solid CAD that can be edited or exchanged; and
+- `stl/` for print meshes.
 
-Do not mix files from different variants unless the assembly README explicitly
-says they are compatible.
+Do not add F3D, F3Z, 3MF, or other CAD formats. Update the assembly
+`manifest.json` whenever files change. See the
+[file-format policy](docs/file-format-policy.md).
 
-## Repository layout
+## Contributing
 
-```text
-hardware/
-├── immersive-neck/
-│   └── motors/
-│       ├── dynamixel-xc330-t288-t/
-│       │   └── cameras/{zed-x-mini,realsense-d435i,zed-mini}/
-│       └── feetech-sts3215-c018/
-│           └── cameras/{zed-x-mini,realsense-d435i,zed-mini}/
-└── wrist-camera/
-    └── arms/{yam,piper}/
-```
-
-Every assembly has a human-readable `README.md` and a machine-readable
-`manifest.json`. Within a variant, use:
-
-- `source/` for editable native CAD such as Fusion 360 archives;
-- `step/` for neutral CAD exchange files;
-- `print/` for fabrication-ready STL or 3MF files;
-- `drawings/` for dimensioned PDF or DXF files; and
-- `bom/` for bills of materials.
-
-See the [file-format policy](docs/file-format-policy.md) for naming, metadata,
-and large-file guidance.
-
-## Adding the remaining Fusion 360 designs
-
-Export or download the editable Fusion 360 archive and place it in the matching
-variant's `source/` directory. Add a STEP export and any tested STL/3MF files,
-then update that assembly's manifest. Run:
+Place files under the matching assembly and variant, update its README and
+manifest, then run:
 
 ```bash
 python3 scripts/validate_repo.py
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the complete checklist.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the checklist.
 
-## Safety
+## Safety and license
 
-These designs may move motors, support cameras, and interact with people.
-Power moving assemblies off while mounting hardware. Begin motion testing
-without a camera installed and keep an accessible motor-power disconnect nearby.
-Fabrication and use are at your own risk.
+Power moving hardware off during installation. Test motion without a valuable
+payload and keep a power disconnect accessible.
 
-Report confidential safety or security concerns through
-[GitHub private vulnerability reporting](https://github.com/avearobotics/sentinel-hardware/security/advisories/new).
-
-## License
-
-Unless a file states otherwise, the hardware design source and accompanying
-documentation are licensed under the
-[CERN Open Hardware Licence Version 2 – Permissive](LICENSE)
-(`CERN-OHL-P-2.0`). See [NOTICE.md](NOTICE.md) for the source notice.
+Report confidential risks through
+[private vulnerability reporting](https://github.com/avearobotics/sentinel-hardware/security/advisories/new).
+Files are licensed under [CERN-OHL-P-2.0](LICENSE) unless noted otherwise.

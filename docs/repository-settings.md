@@ -1,26 +1,11 @@
 # Recommended GitHub settings
 
-Apply these settings when the repository is made public:
+- Public repository with `main` as the default branch.
+- Enable issues, squash merges, branch cleanup, and private vulnerability
+  reporting.
+- Disable merge commits, rebase merges, wiki, and Git LFS.
+- Protect `main`: require a pull request, one approval, and passing validation;
+  block force pushes and deletion.
 
-| Setting | Recommendation |
-| --- | --- |
-| Visibility | Public |
-| Default branch | `main` |
-| Issues | Enabled |
-| Projects | Disabled initially |
-| Wiki | Disabled; keep instructions versioned in the repository |
-| Discussions | Disabled initially; enable when there is an owner for support |
-| Merge commits | Disabled |
-| Rebase merges | Disabled |
-| Squash merges | Enabled |
-| Delete head branches | Enabled |
-| Private vulnerability reporting | Enabled |
-| Git LFS | Disabled initially; current audited files are below 2 MiB |
-
-Protect `main` with a repository ruleset that blocks force pushes and deletion,
-requires pull requests, dismisses stale approvals, and requires one approval.
-
-Suggested topics:
-
-`sentinel`, `robotics`, `open-hardware`, `cad`, `3d-printing`,
-`teleoperation`, `immersive-teleoperation`
+Suggested topics: `sentinel`, `robotics`, `open-hardware`, `cad`,
+`3d-printing`, `teleoperation`.

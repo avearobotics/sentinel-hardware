@@ -1,36 +1,20 @@
 # Contributing
 
-Thanks for helping improve Sentinel hardware.
+## Before you start
 
-## Before opening a change
+- Open an issue for a new assembly or compatibility change.
+- Confirm that every file is owned by Avea Robotics or may be redistributed.
+- Remove customer data, credentials, private paths, and confidential names.
+- Keep each pull request to one assembly and revision.
 
-- Open an issue for a new assembly or a compatibility change.
-- Confirm that Avea Robotics owns the design or has permission to redistribute
-  every included source and export file.
-- Do not include customer data, credentials, private URLs, confidential project
-  names, personal workstation paths, or vendor CAD that cannot be redistributed.
-- Keep one pull request focused on one assembly and one logical revision.
+## Required files
 
-## Required design artifacts
-
-A fabrication change should include:
-
-1. Editable native CAD source, when available.
-2. A neutral STEP export.
-3. Fabrication output such as STL or 3MF when the part is intended for printing.
-4. An updated bill of materials when components or quantities change.
-5. Updated assembly instructions, images, or drawings.
-6. An updated `manifest.json`.
-7. Verification notes covering fit, motion, and the fabrication process used.
-
-Use descriptive, lowercase, kebab-case filenames. Include units in drawings and
-the assembly README; do not encode units only in the filename.
-
-For Fusion 360 designs, include the editable archive (`.f3d` or `.f3z`) plus a
-STEP export. Do not publish share links as a substitute for versioned source
-files.
-
-## Validate locally
+- Add a STEP file for each design.
+- Add a tested STL for each printable part.
+- Do not add F3D, F3Z, 3MF, or other CAD formats.
+- Use descriptive, lowercase, kebab-case filenames.
+- Update the assembly README and `manifest.json`.
+- Record units, material, print settings, fit checks, and motion checks.
 
 Run:
 
@@ -38,10 +22,5 @@ Run:
 python3 scripts/validate_repo.py
 ```
 
-Warnings should be reviewed. Errors must be resolved before merge.
-
-## Pull requests
-
-Explain what changed, why it changed, which variants are affected, and how the
-result was verified. Add before-and-after renders or photographs for geometry
-changes when possible.
+Resolve errors and review warnings before opening a pull request. In the pull
+request, name the affected variants and include verification evidence.

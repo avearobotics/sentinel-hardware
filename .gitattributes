@@ -1,15 +1,5 @@
 * text=auto eol=lf
 
-*.3mf binary
-*.dwg binary
-*.f3d binary
-*.fcstd binary
-*.iges binary
-*.igs binary
-*.obj binary
-*.pdf binary
-*.sldasm binary
-*.sldprt binary
 *.step binary
 *.stl binary
 *.stp binary

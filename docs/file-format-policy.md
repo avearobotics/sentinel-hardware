@@ -1,61 +1,33 @@
 # File-format policy
 
-Organize files by assembly and variant, not by extension. A customer should be
-able to select a supported configuration before choosing a file to download.
+Organize files by assembly and variant. This repository accepts only:
 
-## Preferred files
-
-For each custom part, provide as many of these as apply:
-
-| Kind | Preferred format | Purpose |
+| Directory | Format | Use |
 | --- | --- | --- |
-| Editable source | Native CAD format | Modify the original design |
-| Neutral model | STEP (`.step` or `.stp`) | Exchange geometry between CAD tools |
-| Print file | 3MF and/or STL | Fabricate the tested orientation and geometry |
-| Drawing | PDF plus DXF where applicable | Record dimensions, tolerances, and units |
-| Bill of materials | CSV | Identify components, quantities, and suppliers |
-| Preview | PNG or JPEG | Let customers identify the assembly before download |
+| `step/` | `.step` or `.stp` | Editable solid CAD and exchange |
+| `stl/` | `.stl` | Tested print mesh |
 
-Native source is important even when it requires proprietary software. A neutral
-STEP export does not replace the editable design history.
+Do not add native CAD, 3MF, drawings, or other manufacturing formats.
 
-## Naming
+## Naming and documentation
 
-- Use lowercase kebab-case names.
-- Include the part purpose, not an internal ticket or customer name.
-- Record units, tolerances, material, print settings, and orientation in the
-  README or drawing.
-- Do not use `final`, `new`, or `latest` as revision identifiers. Releases and
-  Git tags define versions.
+- Use lowercase kebab-case names that describe the part.
+- Do not use `final`, `new`, or `latest`; Git tags define revisions.
+- Record units, tolerances, material, orientation, and print settings in the
+  variant README.
 
-## File sizes
+## Public-file checks
 
-Keep ordinary Git objects below 50 MiB. GitHub warns above 50 MiB and blocks
-ordinary Git objects above 100 MiB.
+Before committing:
 
-The initial immersive-neck STEP files are small enough for ordinary Git, so this
-repository does not start with Git LFS. If a future source file exceeds the
-threshold, choose intentionally between:
+- confirm ownership or redistribution permission;
+- remove customer geometry, private paths, emails, and internal names;
+- remove unlicensed vendor models;
+- verify units, coordinates, and dimensions in another CAD tool; and
+- confirm that each STL matches its STEP model and tested print.
 
-- simplifying or exporting the design;
-- publishing a generated bundle as a GitHub Release asset; or
-- enabling Git LFS after reviewing organization storage, bandwidth, and archive
-  settings.
+STEP headers must name `Avea Robotics` as author and organization and include
+`SPDX-License-Identifier: CERN-OHL-P-2.0`.
 
-Do not introduce Git LFS in an individual pull request without a repository-wide
-decision.
-
-## Public-release hygiene
-
-Before adding a CAD export:
-
-- inspect its metadata for personal usernames, email addresses, workstation
-  paths, customer names, and internal project identifiers;
-- verify Avea Robotics' ownership or redistribution permission;
-- remove unused bodies, hidden customer geometry, and proprietary vendor models;
-- verify the exported units and coordinate system;
-- open the export in a second tool; and
-- compare its dimensions with the tested part.
-
-Do not place datasets, recordings, model weights, credentials, or customer
-content in this repository.
+Keep files below 50 MiB when practical. GitHub blocks ordinary files above
+100 MiB. Do not enable Git LFS without a repository-wide decision.
