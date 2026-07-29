@@ -12,6 +12,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 HARDWARE_ROOT = ROOT / "hardware"
+REFERENCE_ROOT = ROOT / "reference"
+VENDOR_REFERENCE_ROOT = REFERENCE_ROOT / "vendor"
 SCHEMA_VERSION = 2
 MAX_GIT_FILE_BYTES = 100 * 1024 * 1024
 WARN_GIT_FILE_BYTES = 50 * 1024 * 1024
@@ -44,6 +46,7 @@ LEGACY_FILE_LIST_KEYS = {
     "manufacturing_files",
 }
 ALLOWED_HARDWARE_SUFFIXES = {".json", ".md", ".step", ".stl", ".stp"}
+ALLOWED_REFERENCE_SUFFIXES = {".md", ".step", ".stp", ".x_t"}
 
 
 class Results:
@@ -223,8 +226,24 @@ def validate_repository_files(results: Results) -> None:
 
         if HARDWARE_ROOT in path.parents and path.suffix.lower() not in ALLOWED_HARDWARE_SUFFIXES:
             results.error(f"{relative}: unsupported hardware file format")
+        if REFERENCE_ROOT in path.parents and path.suffix.lower() not in ALLOWED_REFERENCE_SUFFIXES:
+            results.error(f"{relative}: unsupported reference file format")
 
         suffix = path.suffix.lower()
+        if suffix == ".x_t":
+            data = path.read_bytes()
+            text = data.decode("latin-1", errors="ignore")
+            if b"PARASOLID" not in data[:256]:
+                results.error(f"{relative}: invalid or mislabeled Parasolid file")
+            if EMAIL_RE.search(text):
+                results.error(f"{relative}: Parasolid metadata contains an email address")
+            for pattern in PRIVATE_PATH_RES:
+                if pattern.search(text):
+                    results.error(
+                        f"{relative}: Parasolid metadata contains a workstation path"
+                    )
+            continue
+
         if suffix not in {".step", ".stl", ".stp"}:
             continue
 
@@ -268,26 +287,32 @@ def validate_repository_files(results: Results) -> None:
             if pattern.search(text):
                 results.error(f"{relative}: STEP metadata contains a workstation path")
 
-        author = STEP_AUTHOR_RE.search(text)
-        if not author:
-            results.error(f"{relative}: STEP author metadata is missing")
-        elif author.group(1) != "Avea Robotics":
-            results.error(
-                f"{relative}: STEP author must be 'Avea Robotics', "
-                f"found {author.group(1)!r}"
-            )
+        if HARDWARE_ROOT in path.parents:
+            author = STEP_AUTHOR_RE.search(text)
+            if not author:
+                results.error(f"{relative}: STEP author metadata is missing")
+            elif author.group(1) != "Avea Robotics":
+                results.error(
+                    f"{relative}: STEP author must be 'Avea Robotics', "
+                    f"found {author.group(1)!r}"
+                )
 
-        organization = STEP_ORGANIZATION_RE.search(text)
-        if not organization:
-            results.error(f"{relative}: STEP organization metadata is missing")
-        elif organization.group(1) != "Avea Robotics":
-            results.error(
-                f"{relative}: STEP organization must be 'Avea Robotics', "
-                f"found {organization.group(1)!r}"
-            )
+            organization = STEP_ORGANIZATION_RE.search(text)
+            if not organization:
+                results.error(f"{relative}: STEP organization metadata is missing")
+            elif organization.group(1) != "Avea Robotics":
+                results.error(
+                    f"{relative}: STEP organization must be 'Avea Robotics', "
+                    f"found {organization.group(1)!r}"
+                )
 
-        if "SPDX-License-Identifier: CERN-OHL-P-2.0" not in text:
-            results.error(f"{relative}: STEP SPDX license notice is missing")
+            if "SPDX-License-Identifier: CERN-OHL-P-2.0" not in text:
+                results.error(f"{relative}: STEP SPDX license notice is missing")
+        elif VENDOR_REFERENCE_ROOT in path.parents:
+            if "Third-party reference geometry." not in text:
+                results.error(f"{relative}: third-party reference notice is missing")
+            if "Not covered by the repository CERN-OHL-P-2.0 license." not in text:
+                results.error(f"{relative}: third-party license exclusion is missing")
 
 
 def main() -> int:
