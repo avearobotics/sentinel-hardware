@@ -6,8 +6,9 @@
       "owner": "XLeRobot contributors",
       "license": "Apache-2.0",
       "license_file": "third-party/xlerobot/LICENSE",
-      "upstream": "https://github.com/Vector-Wangel/XLeRobot",
-      "upstream_revision": "56180d9aafd43bbe0e7f766de1246539f0ae31c5",
+      "upstream": "https://github.com/Vector-Wangel/XLeRobot/blob/main/hardware/camera_connector/Gimbal_mesh_all_d435.stl",
+      "upstream_revision": "fcff3e0ac99a0b9df652d3d3762e883d00609fd1",
+      "upstream_parts": "https://github.com/Vector-Wangel/XLeRobot/tree/main/hardware/step/RGBD_Gimbal",
       "modifications": "Supplied re-exports were renamed and public metadata was normalized; the ZED Mini assembly adds a mount. Exact earlier geometry changes are unknown.",
       "files": [
         "hardware/immersive-neck/motors/feetech-sts3215-c018/common/step/gimbal-base.step",

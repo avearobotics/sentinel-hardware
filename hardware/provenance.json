@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "materials": [
+    {
+      "name": "Avea Robotics immersive-neck geometry",
+      "owner": "Avea Robotics",
+      "license": "CERN-OHL-P-2.0",
+      "files": [
+        "hardware/immersive-neck/motors/dynamixel-xc330-t288-t/common/step/base-servo-mount.step",
+        "hardware/immersive-neck/motors/dynamixel-xc330-t288-t/common/step/yaw-servo-mount.step",
+        "hardware/immersive-neck/motors/dynamixel-xc330-t288-t/common/stl/base-servo-mount.stl",
+        "hardware/immersive-neck/motors/dynamixel-xc330-t288-t/common/stl/yaw-servo-mount.stl",
+        "hardware/immersive-neck/motors/dynamixel-xc330-t288-t/cameras/realsense-d435i/step/realsense-d435i-camera-mount.step",
+        "hardware/immersive-neck/motors/dynamixel-xc330-t288-t/cameras/realsense-d435i/stl/realsense-d435i-camera-mount.stl",
+        "hardware/immersive-neck/motors/dynamixel-xc330-t288-t/cameras/zed-mini/step/zed-mini-camera-mount.step",
+        "hardware/immersive-neck/motors/dynamixel-xc330-t288-t/cameras/zed-mini/stl/zed-mini-camera-mount.stl",
+        "hardware/immersive-neck/motors/dynamixel-xc330-t288-t/cameras/zed-x-mini/step/zed-x-mini-camera-mount.step",
+        "hardware/immersive-neck/motors/dynamixel-xc330-t288-t/cameras/zed-x-mini/stl/zed-x-mini-camera-mount.stl",
+        "hardware/immersive-neck/motors/feetech-sts3215-c018/cameras/zed-x-mini/step/zed-x-mini-camera-mount.step",
+        "hardware/immersive-neck/motors/feetech-sts3215-c018/cameras/zed-x-mini/stl/zed-x-mini-camera-mount.stl"
+      ]
+    }
+  ]
+}

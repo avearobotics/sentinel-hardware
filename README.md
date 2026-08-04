@@ -11,8 +11,8 @@ Public STEP models and STL meshes for Sentinel-compatible hardware.
 | Assembly | Variants | Status |
 | --- | --- | --- |
 | [Immersive neck](hardware/immersive-neck/README.md) | Motor and camera | Draft STEP/STL files |
-| [Wrist camera](hardware/wrist-camera/README.md) | Arm, gripper, and camera | Draft STEP/STL files |
-| [YAM arm](hardware/yam-arm/README.md) | Assembly, gripper, and accessories | Draft STEP/STL files |
+| [Wrist camera](hardware/wrist-camera/README.md) | Arm, gripper, and camera | CAD withheld pending license |
+| [YAM arm](hardware/yam-arm/README.md) | Assembly, gripper, and accessories | CAD withheld pending license |
 
 Choose the exact variant and check its status before fabrication. Use tagged
 [releases](https://github.com/avearobotics/sentinel-hardware/releases) for
@@ -48,8 +48,8 @@ payload and keep a power disconnect accessible.
 
 Report confidential risks through
 [private vulnerability reporting](https://github.com/avearobotics/sentinel-hardware/security/advisories/new).
-Avea-authored repository content is licensed under [CERN-OHL-P-2.0](LICENSE).
-The three XLeRobot-derived files are Apache-2.0; see the
-[third-party inventory](third-party/README.md). Vendor names identify compatible
-products and do not imply endorsement. See [CAD provenance](docs/provenance.md).
-The latest review is recorded in the [license audit](docs/license-audit.md).
+Avea-authored CAD is licensed under [CERN-OHL-P-2.0](LICENSE). Three
+XLeRobot-derived files remain Apache-2.0. YAM/i2RT CAD is link-only because its
+public Drive does not state a CAD redistribution license. See the
+[third-party inventory](third-party/README.md), [CAD provenance](docs/provenance.md),
+and [license audit](docs/license-audit.md).

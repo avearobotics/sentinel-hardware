@@ -19,22 +19,26 @@ terms.
   notices, a full license copy, and machine-readable inventory entries.
 - The CERN-OHL-P-2.0 scope now applies only to Avea-authored source. The mixed
   immersive-neck manifest declares both CERN-OHL-P-2.0 and Apache-2.0.
-- Non-vendor supplied designs are provisionally recorded as Avea Robotics work
-  based on the repository owner's statement and no external source match.
+- An exact i2RT/YAM public Drive source was found. Its documentation limits MIT
+  to the software library, so YAM CAD and Avea's PiperX D405 derivative were
+  removed from the current tree pending a CAD license.
+- PiperX D435i was also removed because its public Drive source is not recorded.
+- The remaining Avea-authored CAD is enumerated in `hardware/provenance.json`.
 - No actionable email address, private workstation path, credential, or file
   over GitHub's 100 MiB limit was found in the current tree.
-- Validation now rejects undocumented external STEP files and incomplete
-  third-party inventory records.
+- Validation rejects any STEP/STP/STL without exactly one first- or third-party
+  provenance record.
 
 ## Remaining owner action
 
-The removed vendor binaries remain in earlier Git history until the repository
-owner approves a coordinated history rewrite. Rewriting public history changes
-commit IDs and can disrupt pull requests and existing clones; it must not be
-done as a routine pull request.
+The removed vendor, wrist, and YAM binaries remain in earlier Git history until
+the repository owner approves a coordinated history rewrite. Rewriting public
+history changes commit IDs and can disrupt pull requests and existing clones;
+it must not be done as a routine pull request.
 
-The design owner should confirm the grouped Avea classifications in
-`docs/provenance.md` before the first tagged release.
+Ask i2RT to add a license covering the public YAM CAD or provide written
+redistribution permission. Record the exact PiperX D435i source before re-adding
+that mount.
 
 This repository audit documents available evidence and license hygiene. It is
 not legal advice and does not evaluate patents, contracts, contributor

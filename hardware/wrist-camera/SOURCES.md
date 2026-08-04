@@ -1,12 +1,17 @@
-# Import record
+# Source record
 
-Custom mounts were imported from the supplied `Wrist Camera` folder on
-2026-07-29.
+The supplied wrist files were removed from the current public tree on
+2026-08-04:
 
-- PiperX D405 and D435i STEP/STL pairs were renamed by variant.
-- The YAM crank-shaft file was identified as STL despite its `.STEP` name.
-- The YAM linear-gear file was identified as STEP despite its `.stl` name.
-- STEP metadata and filenames were normalized; geometry was not changed.
+- PiperX D405 was adapted by Avea from the i2RT/YAM D405 mount in the
+  [public YAM camera-mount folder](https://drive.google.com/drive/folders/1WoqC-RajxY7Lm66HJdO4FWJ1FMDADJ2-).
+- PiperX D435i came from a different public Drive; its canonical source and
+  license are not yet recorded.
+- The YAM D405 mounts came from the same i2RT public folder.
 
-Additional YAM files are cataloged separately under `hardware/yam-arm/` and
-`reference/yam-arm/`.
+The [i2RT product document](https://drive.google.com/file/d/1WLtZboZeiC18M-NnxGvmjKX88tpqeoDG/view)
+labels only its software library as MIT. No license applying to the Drive CAD
+was found, so public access alone is not treated as redistribution permission.
+
+Before re-adding a file, record its upstream owner, URL, revision, CAD license,
+original hash, Avea changes, and retained notices.

@@ -5,87 +5,48 @@
   "status": "draft",
   "revision": "unreleased",
   "license": "CERN-OHL-P-2.0",
-  "summary": "YAM arm assemblies, gripper parts, fingertips, and accessories.",
+  "summary": "YAM arm catalog awaiting upstream provenance and license review.",
   "variants": [
     {
       "id": "yam-top-assembly",
-      "status": "draft",
-      "compatibility": {
-        "arm": "YAM",
-        "part": "Top assembly"
-      },
-      "step_files": [
-        "assemblies/top/step/yam-top-assembly.step"
-      ],
+      "status": "missing",
+      "compatibility": {"arm": "YAM", "part": "Top assembly"},
+      "step_files": [],
       "stl_files": []
     },
     {
       "id": "yam-crank-shaft-legacy",
-      "status": "deprecated",
-      "compatibility": {
-        "arm": "YAM",
-        "gripper": "Crank-shaft gripper",
-        "revision": "Legacy"
-      },
-      "step_files": [
-        "assemblies/crank-shaft-legacy/step/yam-crank-shaft-gripper-legacy.step"
-      ],
+      "status": "missing",
+      "compatibility": {"arm": "YAM", "gripper": "Crank-shaft", "revision": "Legacy"},
+      "step_files": [],
       "stl_files": []
     },
     {
       "id": "yam-crank-shaft-fingertips",
-      "status": "draft",
-      "compatibility": {
-        "arm": "YAM",
-        "gripper": "Crank-shaft gripper",
-        "part": "Fingertips"
-      },
+      "status": "missing",
+      "compatibility": {"arm": "YAM", "gripper": "Crank-shaft", "part": "Fingertips"},
       "step_files": [],
-      "stl_files": [
-        "grippers/crank-shaft/fingertips/stl/fingertip-1.stl",
-        "grippers/crank-shaft/fingertips/stl/fingertip-2.stl"
-      ]
+      "stl_files": []
     },
     {
       "id": "yam-linear-gear-fingertips",
-      "status": "draft",
-      "compatibility": {
-        "arm": "YAM",
-        "gripper": "Linear-gear gripper",
-        "part": "Fingertips"
-      },
-      "step_files": [
-        "grippers/linear-gear/fingertips/step/left-fingertip.step",
-        "grippers/linear-gear/fingertips/step/right-fingertip.step",
-        "grippers/linear-gear/fingertips/step/left-offset-fingertip.step",
-        "grippers/linear-gear/fingertips/step/right-offset-fingertip.step"
-      ],
+      "status": "missing",
+      "compatibility": {"arm": "YAM", "gripper": "Linear-gear", "part": "Fingertips"},
+      "step_files": [],
       "stl_files": []
     },
     {
       "id": "yam-trigger-connectors",
-      "status": "draft",
-      "compatibility": {
-        "arm": "YAM",
-        "part": "Trigger connector"
-      },
-      "step_files": [
-        "accessories/trigger-connectors/step/trigger-connector-45-degree.step",
-        "accessories/trigger-connectors/step/trigger-connector-60-degree.step",
-        "accessories/trigger-connectors/step/trigger-connector-70-degree.step"
-      ],
+      "status": "missing",
+      "compatibility": {"arm": "YAM", "part": "Trigger connector"},
+      "step_files": [],
       "stl_files": []
     },
     {
       "id": "yam-gripper-cable-retainer",
-      "status": "draft",
-      "compatibility": {
-        "arm": "YAM",
-        "part": "Gripper cable retainer"
-      },
-      "step_files": [
-        "accessories/cable-retainer/step/gripper-cable-retainer.step"
-      ],
+      "status": "missing",
+      "compatibility": {"arm": "YAM", "part": "Gripper cable retainer"},
+      "step_files": [],
       "stl_files": []
     }
   ]
