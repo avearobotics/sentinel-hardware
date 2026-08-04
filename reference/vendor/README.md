@@ -1,12 +1,14 @@
-# Vendor reference models
+# Vendor CAD links
 
-| Vendor | Model | File |
-| --- | --- | --- |
-| Intel | RealSense D435i | `intel/realsense-d435i/step/realsense-d435i.step` |
-| ROBOTIS | XC330-T288-T | `robotis/xc330-t288-t/step/xc330-t288-t.step` |
-| Feetech | STS3215-C018 | `feetech/sts3215-c018/step/sts3215-c018.step` |
-| Stereolabs | ZED X Mini | `stereolabs/zed-x-mini/step/zed-x-mini-wide.step` |
+Use official vendor geometry locally for fit checks. Do not copy it into this
+repository without an explicit redistribution grant.
 
-These files provide assembly context only. They are not manufacturing files,
-not covered by CERN-OHL-P-2.0, and have unverified upstream versions and
-redistribution terms.
+| Vendor model | Official source |
+| --- | --- |
+| RealSense D435i | [RealSense CAD files](https://dev.realsenseai.com/docs/cad-files/) |
+| ROBOTIS XC330-T288-T | [ROBOTIS XC330 drawings](https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/) |
+| Feetech STS3215 | [Feetech product specification](https://www.feetechrc.com/Data/feetechrc/upload/file/20200611/6372749961523760249976542.pdf) |
+| Stereolabs ZED X Mini | [Stereolabs product CAD](https://store.stereolabs.com/products/zed-x-mini-stereo-camera) |
+
+Licensing findings and attribution are in the
+[third-party inventory](../../third-party/README.md).

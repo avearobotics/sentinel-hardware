@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 HARDWARE_ROOT = ROOT / "hardware"
 REFERENCE_ROOT = ROOT / "reference"
-VENDOR_REFERENCE_ROOT = REFERENCE_ROOT / "vendor"
+THIRD_PARTY_INVENTORY = ROOT / "third-party" / "inventory.json"
 SCHEMA_VERSION = 2
 MAX_GIT_FILE_BYTES = 100 * 1024 * 1024
 WARN_GIT_FILE_BYTES = 50 * 1024 * 1024
@@ -108,7 +108,9 @@ def validate_referenced_file(
         )
 
 
-def validate_manifest(path: Path, results: Results) -> None:
+def validate_manifest(
+    path: Path, results: Results, third_party_files: dict[Path, str]
+) -> None:
     data = load_manifest(path, results)
     if not data:
         return
@@ -144,10 +146,20 @@ def validate_manifest(path: Path, results: Results) -> None:
     if status not in ASSEMBLY_STATUSES:
         results.error(f"{path.relative_to(ROOT)}: invalid status {status!r}")
 
+    third_party_licenses = sorted(
+        {
+            license_id
+            for file_path, license_id in third_party_files.items()
+            if file_path.parts[:2] == ("hardware", path.parent.name)
+        }
+    )
+    expected_license = " AND ".join(
+        ["CERN-OHL-P-2.0", *third_party_licenses]
+    )
     license_id = data.get("license")
-    if license_id != "CERN-OHL-P-2.0":
+    if license_id != expected_license:
         results.error(
-            f"{path.relative_to(ROOT)}: license must be 'CERN-OHL-P-2.0', "
+            f"{path.relative_to(ROOT)}: license must be {expected_license!r}, "
             f"found {license_id!r}"
         )
 
@@ -212,7 +224,76 @@ def validate_manifest(path: Path, results: Results) -> None:
                 results.error(f"{label} is released without STL files")
 
 
-def validate_repository_files(results: Results) -> None:
+def load_third_party_inventory(results: Results) -> dict[Path, str]:
+    data = load_manifest(THIRD_PARTY_INVENTORY, results)
+    materials = data.get("materials")
+    if data.get("schema_version") != 1:
+        results.error("third-party/inventory.json: schema_version must be 1")
+    if not isinstance(materials, list):
+        results.error("third-party/inventory.json: materials must be an array")
+        return {}
+
+    covered: dict[Path, str] = {}
+    required = {
+        "name",
+        "owner",
+        "license",
+        "license_file",
+        "upstream",
+        "upstream_revision",
+        "modifications",
+        "files",
+    }
+    for index, material in enumerate(materials, start=1):
+        label = f"third-party/inventory.json: material #{index}"
+        if not isinstance(material, dict):
+            results.error(f"{label} must be an object")
+            continue
+        missing = sorted(required.difference(material))
+        if missing:
+            results.error(f"{label} missing {', '.join(missing)}")
+            continue
+        if not all(
+            isinstance(material[key], str) and material[key].strip()
+            for key in required.difference({"files"})
+        ):
+            results.error(f"{label} has an empty metadata field")
+            continue
+        if not material["upstream"].startswith("https://"):
+            results.error(f"{label} upstream must use https")
+        revision = material["upstream_revision"]
+        if not re.fullmatch(r"[0-9a-f]{40}", revision):
+            results.error(f"{label} upstream_revision must be a full Git commit")
+
+        license_path = ROOT / material["license_file"]
+        if not license_path.is_file():
+            results.error(f"{label} license file does not exist")
+
+        files = material["files"]
+        if not isinstance(files, list) or not files:
+            results.error(f"{label} files must be a non-empty array")
+            continue
+        for value in files:
+            if not isinstance(value, str) or not value:
+                results.error(f"{label} has an invalid file path")
+                continue
+            relative = Path(value)
+            if relative.is_absolute() or ".." in relative.parts:
+                results.error(f"{label} has an unsafe file path {value!r}")
+                continue
+            if relative in covered:
+                results.error(f"{label} duplicates third-party path {value!r}")
+                continue
+            if not (ROOT / relative).is_file():
+                results.error(f"{label} file does not exist: {value}")
+                continue
+            covered[relative] = material["license"]
+    return covered
+
+
+def validate_repository_files(
+    results: Results, third_party_files: dict[Path, str]
+) -> None:
     for path in ROOT.rglob("*"):
         if not path.is_file() or ".git" in path.parts:
             continue
@@ -287,7 +368,18 @@ def validate_repository_files(results: Results) -> None:
             if pattern.search(text):
                 results.error(f"{relative}: STEP metadata contains a workstation path")
 
-        if HARDWARE_ROOT in path.parents:
+        third_party_license = third_party_files.get(relative)
+        if third_party_license:
+            if f"SPDX-License-Identifier: {third_party_license}" not in text:
+                results.error(
+                    f"{relative}: expected third-party SPDX license "
+                    f"{third_party_license!r}"
+                )
+            if "SPDX-FileCopyrightText:" not in text:
+                results.error(f"{relative}: third-party copyright notice is missing")
+            if "Modified " not in text:
+                results.error(f"{relative}: third-party modification notice is missing")
+        elif HARDWARE_ROOT in path.parents:
             author = STEP_AUTHOR_RE.search(text)
             if not author:
                 results.error(f"{relative}: STEP author metadata is missing")
@@ -308,11 +400,10 @@ def validate_repository_files(results: Results) -> None:
 
             if "SPDX-License-Identifier: CERN-OHL-P-2.0" not in text:
                 results.error(f"{relative}: STEP SPDX license notice is missing")
-        elif VENDOR_REFERENCE_ROOT in path.parents:
-            if "Third-party reference geometry." not in text:
-                results.error(f"{relative}: third-party reference notice is missing")
-            if "Not covered by the repository CERN-OHL-P-2.0 license." not in text:
-                results.error(f"{relative}: third-party license exclusion is missing")
+        elif REFERENCE_ROOT in path.parents:
+            results.error(
+                f"{relative}: reference STEP must be listed in third-party/inventory.json"
+            )
 
 
 def main() -> int:
@@ -322,9 +413,10 @@ def main() -> int:
     manifests = sorted(HARDWARE_ROOT.glob("*/manifest.json"))
     if not manifests:
         results.error("No hardware manifests found")
+    third_party_files = load_third_party_inventory(results)
     for manifest in manifests:
-        validate_manifest(manifest, results)
-    validate_repository_files(results)
+        validate_manifest(manifest, results, third_party_files)
+    validate_repository_files(results, third_party_files)
 
     for warning in results.warnings:
         print(f"WARNING: {warning}")

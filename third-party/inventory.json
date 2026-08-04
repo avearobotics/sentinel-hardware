@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "materials": [
+    {
+      "name": "XLeRobot RGBD gimbal geometry",
+      "owner": "XLeRobot contributors",
+      "license": "Apache-2.0",
+      "license_file": "third-party/xlerobot/LICENSE",
+      "upstream": "https://github.com/Vector-Wangel/XLeRobot",
+      "upstream_revision": "56180d9aafd43bbe0e7f766de1246539f0ae31c5",
+      "modifications": "Supplied re-exports were renamed and public metadata was normalized; the ZED Mini assembly adds a mount. Exact earlier geometry changes are unknown.",
+      "files": [
+        "hardware/immersive-neck/motors/feetech-sts3215-c018/common/step/gimbal-base.step",
+        "hardware/immersive-neck/motors/feetech-sts3215-c018/common/step/gimbal-yaw.step",
+        "hardware/immersive-neck/motors/feetech-sts3215-c018/cameras/zed-mini/step/zed-mini-xlerobot-mount.step"
+      ]
+    }
+  ]
+}

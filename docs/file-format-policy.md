@@ -7,9 +7,9 @@ Organize files by assembly and variant. The `hardware/` catalog accepts only:
 | `step/` | `.step` or `.stp` | Editable solid CAD and exchange |
 | `stl/` | `.stl` | Tested print mesh |
 
-Original source or vendor geometry may be stored under `reference/`. Reference
-files are not fabrication releases and must document provenance, licensing, and
-any unsupported format.
+Unsupported Avea source may be stored under `reference/`. Vendor geometry stays
+outside the repository unless an explicit license permits redistribution;
+`reference/vendor/` records official download links.
 
 ## Naming and documentation
 
@@ -28,8 +28,10 @@ Before committing:
 - verify units, coordinates, and dimensions in another CAD tool; and
 - confirm that each STL matches its STEP model and tested print.
 
-STEP headers must name `Avea Robotics` as author and organization and include
-`SPDX-License-Identifier: CERN-OHL-P-2.0`.
+Avea STEP headers must name `Avea Robotics` and include
+`SPDX-License-Identifier: CERN-OHL-P-2.0`. Third-party STEP headers must retain
+upstream ownership, use the upstream license, state Avea's modifications, and be
+listed in `third-party/inventory.json`.
 
 Keep files below 50 MiB when practical. GitHub blocks ordinary files above
 100 MiB. Do not enable Git LFS without a repository-wide decision.

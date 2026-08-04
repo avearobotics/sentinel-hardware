@@ -4,7 +4,10 @@ Release each assembly with its own tag, such as `immersive-neck-v1.0.0`.
 
 ## Release gate
 
-- [ ] Ownership and redistribution rights are confirmed.
+- [ ] Every file is classified in `docs/provenance.md`; ownership or
+      redistribution rights are confirmed.
+- [ ] Third-party notices, license copies, upstream revisions, and modification
+      notices are complete.
 - [ ] STEP metadata is public-safe and licensed.
 - [ ] Every released part has matching STEP and tested STL files.
 - [ ] The manifest and README are current.
