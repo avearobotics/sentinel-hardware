@@ -4,7 +4,7 @@
   "name": "Sentinel immersive neck",
   "status": "draft",
   "revision": "unreleased",
-  "license": "CERN-OHL-P-2.0",
+  "license": "CERN-OHL-P-2.0 AND Apache-2.0",
   "summary": "Two-axis, head-tracked camera mount for Sentinel teleoperation.",
   "documentation": "https://docs.avearobotics.com/hardware/immersive-neck",
   "variants": [

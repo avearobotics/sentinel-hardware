@@ -8,6 +8,5 @@ Custom mounts were imported from the supplied `Wrist Camera` folder on
 - The YAM linear-gear file was identified as STEP despite its `.stl` name.
 - STEP metadata and filenames were normalized; geometry was not changed.
 
-The additional YAM folder was not published. It contains full-arm CAD, old
-designs, archives, connectors, a cable retainer, an unsupported Parasolid file,
-and no matched camera-mount STEP/STL pair.
+Additional YAM files are cataloged separately under `hardware/yam-arm/` and
+`reference/yam-arm/`.
