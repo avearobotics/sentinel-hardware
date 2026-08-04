@@ -1,21 +1,12 @@
 # Sentinel wrist camera mounts
 
-Arm-mounted cameras for Sentinel teleoperation and data collection.
+No wrist-camera CAD is currently published. The files are withheld until their
+upstream CAD licenses permit redistribution.
 
-| Arm | Configuration | Files |
-| --- | --- | --- |
-| [PiperX](arms/piper/README.md) | RealSense D405 | Draft STEP + STL |
-| PiperX | RealSense D435i | Draft STEP + STL |
-| [YAM](arms/yam/README.md) | Crank-shaft gripper + D405 | Draft STL only |
-| YAM | Linear-gear gripper + D405 | Draft STEP only |
+| Variant | Provenance status |
+| --- | --- |
+| PiperX + RealSense D405 | Avea adaptation of an i2RT/YAM D405 mount; CAD license needed |
+| PiperX + RealSense D435i | Public Drive file; source owner, URL, version, and license needed |
+| YAM + RealSense D405 | i2RT public Drive files; CAD license needed |
 
-## Adding a mount
-
-Add STEP files to `step/` and tested STL files to `stl/`. For multiple cameras,
-use `cameras/<camera>/`. Document the camera, fasteners, print settings, cable
-routing, clearances, and tested poses.
-
-Only custom camera mounts are published. Full arm assemblies, vendor models,
-archives, and unrelated YAM accessories are excluded.
-
-See [SOURCES.md](SOURCES.md) for import decisions.
+See [SOURCES.md](SOURCES.md) and [CAD provenance](../../docs/provenance.md).

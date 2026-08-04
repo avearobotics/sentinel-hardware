@@ -3,7 +3,7 @@ HEADER;
 /* SPDX-FileCopyrightText: XLeRobot contributors
  * SPDX-FileCopyrightText: 2026 Avea Robotics
  * SPDX-License-Identifier: Apache-2.0
- * Upstream: https://github.com/Vector-Wangel/XLeRobot
+ * Upstream: https://github.com/Vector-Wangel/XLeRobot/blob/main/hardware/camera_connector/Gimbal_mesh_all_d435.stl
  * Modified 2026-07-28: supplied XLeRobot-derived model was re-exported;
  * public metadata and filename were normalized. Exact earlier changes unknown.
  */

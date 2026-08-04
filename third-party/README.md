@@ -7,13 +7,22 @@ Audit date: 2026-08-04. Machine-readable file coverage is in
 
 | Material | Repository files | Upstream | License | Avea changes |
 | --- | --- | --- | --- | --- |
-| XLeRobot RGBD gimbal geometry | Three Feetech/ZED Mini STEP files listed in `inventory.json` | [Vector-Wangel/XLeRobot](https://github.com/Vector-Wangel/XLeRobot), introduced at `56180d9aafd43bbe0e7f766de1246539f0ae31c5` | [Apache-2.0](xlerobot/LICENSE) | Supplied re-exports were renamed and public metadata was normalized; the ZED Mini assembly adds a mount. Exact earlier geometry changes are unknown. |
+| XLeRobot RGBD gimbal geometry | Three Feetech/ZED Mini STEP files listed in `inventory.json` | [Combined D435 mesh](https://github.com/Vector-Wangel/XLeRobot/blob/main/hardware/camera_connector/Gimbal_mesh_all_d435.stl) and [editable STEP parts](https://github.com/Vector-Wangel/XLeRobot/tree/main/hardware/step/RGBD_Gimbal) | [Apache-2.0](xlerobot/LICENSE) | Supplied re-exports were renamed and public metadata was normalized; the ZED Mini assembly adds a mount. Exact earlier changes are unknown. |
 
 The XLeRobot classification is conservative: matching part names and assembly
 structure identify the supplied files as upstream-derived even though their
 exports differ from the current upstream hashes.
-XLeRobot credits Gaotian/Vector Wang as its creator and Lixing Zhang for
-hardware design improvements; the cited gimbal commit was authored by LixZhang.
+The exact combined mesh was added in commit
+[`fcff3e0`](https://github.com/Vector-Wangel/XLeRobot/commit/fcff3e0ac99a0b9df652d3d3762e883d00609fd1).
+
+## External CAD withheld
+
+The [i2RT GitHub repository](https://github.com/i2rt-robotics/i2rt) is MIT, but
+the supplied STEP/Parasolid files are Drive-only. The
+[public YAM Drive](https://drive.google.com/drive/folders/17en5gl898ILuapsgUwBkjy4y5SOWQhB2)
+has no CAD license, and its product document calls MIT the software-library
+license. YAM files and Avea's PiperX D405 derivative are therefore link-only
+pending an explicit CAD license or written permission.
 
 ## Vendor models not included
 

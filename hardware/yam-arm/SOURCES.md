@@ -1,12 +1,15 @@
-# Import record
+# Source record
 
-Files were imported from the supplied `YAM Arms Additional` folder on
-2026-07-29.
+Files imported from the supplied `YAM Arms Additional` folder match the names
+and sizes of files in the [i2RT public YAM folder](https://drive.google.com/drive/folders/17en5gl898ILuapsgUwBkjy4y5SOWQhB2).
+They were removed from the current public tree on 2026-08-04.
 
-- The fingertip archive was unpacked into STEP and STL files.
-- The current `.x_t` model is preserved under `reference/yam-arm/`.
-- Names and STEP metadata were normalized without changing geometry.
-- The supplied 60° and 70° trigger connectors have identical STEP `DATA`
-  sections; both names are retained pending design confirmation.
-- The crank-shaft assembly is labeled legacy because its source filename said
-  `Old Design`.
+The withheld set included the top assembly, legacy and current grippers,
+fingertips, trigger connectors, cable retainer, and Parasolid source.
+
+The [i2RT GitHub repository](https://github.com/i2rt-robotics/i2rt) is MIT, but
+the supplied STEP and Parasolid files are not in that repository. The
+[i2RT product document](https://drive.google.com/file/d/1WLtZboZeiC18M-NnxGvmjKX88tpqeoDG/view)
+limits its MIT statement to the software library, and no CAD license was found
+in the Drive. Re-add these files only after i2RT publishes a CAD license or
+grants written permission.

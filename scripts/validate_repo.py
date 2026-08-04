@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HARDWARE_ROOT = ROOT / "hardware"
 REFERENCE_ROOT = ROOT / "reference"
 THIRD_PARTY_INVENTORY = ROOT / "third-party" / "inventory.json"
+FIRST_PARTY_INVENTORY = HARDWARE_ROOT / "provenance.json"
 SCHEMA_VERSION = 2
 MAX_GIT_FILE_BYTES = 100 * 1024 * 1024
 WARN_GIT_FILE_BYTES = 50 * 1024 * 1024
@@ -291,9 +292,73 @@ def load_third_party_inventory(results: Results) -> dict[Path, str]:
     return covered
 
 
+def load_first_party_inventory(results: Results) -> dict[Path, str]:
+    data = load_manifest(FIRST_PARTY_INVENTORY, results)
+    materials = data.get("materials")
+    if data.get("schema_version") != 1:
+        results.error("hardware/provenance.json: schema_version must be 1")
+    if not isinstance(materials, list):
+        results.error("hardware/provenance.json: materials must be an array")
+        return {}
+
+    covered: dict[Path, str] = {}
+    required = {"name", "owner", "license", "files"}
+    for index, material in enumerate(materials, start=1):
+        label = f"hardware/provenance.json: material #{index}"
+        if not isinstance(material, dict):
+            results.error(f"{label} must be an object")
+            continue
+        missing = sorted(required.difference(material))
+        if missing:
+            results.error(f"{label} missing {', '.join(missing)}")
+            continue
+        if not all(
+            isinstance(material[key], str) and material[key].strip()
+            for key in required.difference({"files"})
+        ):
+            results.error(f"{label} has an empty metadata field")
+            continue
+        if material["owner"] != "Avea Robotics":
+            results.error(f"{label} owner must be 'Avea Robotics'")
+        if material["license"] != "CERN-OHL-P-2.0":
+            results.error(f"{label} license must be 'CERN-OHL-P-2.0'")
+
+        files = material["files"]
+        if not isinstance(files, list) or not files:
+            results.error(f"{label} files must be a non-empty array")
+            continue
+        for value in files:
+            if not isinstance(value, str) or not value:
+                results.error(f"{label} has an invalid file path")
+                continue
+            relative = Path(value)
+            if (
+                relative.is_absolute()
+                or ".." in relative.parts
+                or relative.parts[:1] != ("hardware",)
+                or relative.suffix.lower() not in {".step", ".stp", ".stl"}
+            ):
+                results.error(f"{label} has an invalid hardware CAD path {value!r}")
+                continue
+            if relative in covered:
+                results.error(f"{label} duplicates first-party path {value!r}")
+                continue
+            if not (ROOT / relative).is_file():
+                results.error(f"{label} file does not exist: {value}")
+                continue
+            covered[relative] = material["license"]
+    return covered
+
+
 def validate_repository_files(
-    results: Results, third_party_files: dict[Path, str]
+    results: Results,
+    first_party_files: dict[Path, str],
+    third_party_files: dict[Path, str],
 ) -> None:
+    overlap = sorted(first_party_files.keys() & third_party_files.keys())
+    for path in overlap:
+        results.error(f"{path}: listed as both first-party and third-party CAD")
+
     for path in ROOT.rglob("*"):
         if not path.is_file() or ".git" in path.parts:
             continue
@@ -327,6 +392,22 @@ def validate_repository_files(
 
         if suffix not in {".step", ".stl", ".stp"}:
             continue
+
+        if HARDWARE_ROOT in path.parents:
+            classifications = sum(
+                relative in inventory
+                for inventory in (first_party_files, third_party_files)
+            )
+            if classifications != 1:
+                results.error(
+                    f"{relative}: hardware CAD must have exactly one provenance "
+                    "record"
+                )
+        elif REFERENCE_ROOT in path.parents and relative not in third_party_files:
+            results.error(
+                f"{relative}: reference CAD must be listed in "
+                "third-party/inventory.json"
+            )
 
         if not CAD_FILENAME_RE.fullmatch(path.name):
             results.error(f"{relative}: CAD filename must be lowercase kebab-case")
@@ -379,7 +460,7 @@ def validate_repository_files(
                 results.error(f"{relative}: third-party copyright notice is missing")
             if "Modified " not in text:
                 results.error(f"{relative}: third-party modification notice is missing")
-        elif HARDWARE_ROOT in path.parents:
+        elif relative in first_party_files:
             author = STEP_AUTHOR_RE.search(text)
             if not author:
                 results.error(f"{relative}: STEP author metadata is missing")
@@ -400,10 +481,6 @@ def validate_repository_files(
 
             if "SPDX-License-Identifier: CERN-OHL-P-2.0" not in text:
                 results.error(f"{relative}: STEP SPDX license notice is missing")
-        elif REFERENCE_ROOT in path.parents:
-            results.error(
-                f"{relative}: reference STEP must be listed in third-party/inventory.json"
-            )
 
 
 def main() -> int:
@@ -414,9 +491,10 @@ def main() -> int:
     if not manifests:
         results.error("No hardware manifests found")
     third_party_files = load_third_party_inventory(results)
+    first_party_files = load_first_party_inventory(results)
     for manifest in manifests:
         validate_manifest(manifest, results, third_party_files)
-    validate_repository_files(results, third_party_files)
+    validate_repository_files(results, first_party_files, third_party_files)
 
     for warning in results.warnings:
         print(f"WARNING: {warning}")
